@@ -4,7 +4,8 @@ import { BowlIcon, HeartIcon, SearchIcon } from '../components/Icons'
 import RecipeBadge from '../components/RecipeBadge'
 import { useToast } from '../components/toastContext'
 import TopBar from '../components/TopBar'
-import { favoriteRecipeIds, nowRecipeIds, recipes, todayRecipeIds } from '../data/mock'
+import { nowRecipeIds, recipes, todayRecipeIds } from '../data/mock'
+import { store } from '../lib/storage'
 import type { Recipe } from '../types'
 
 type Filter = '전체' | '보유 재료로 가능' | '유통기한 임박 재료'
@@ -17,14 +18,13 @@ const matches = (r: Recipe, f: Filter) => (f === '보유 재료로 가능' ? r.m
 export default function Recommend() {
   const toast = useToast()
   const [filter, setFilter] = useState<Filter>('전체')
-  const [favs, setFavs] = useState(() => new Set(favoriteRecipeIds))
+  // 찜은 저장소에 저장된다(F-12). 레시피 상세·찜한 레시피와 같은 값을 쓴다.
+  const [favs, setFavs] = useState(() => new Set(store.favorites()))
 
-  const toggleFav = (id: string) =>
-    setFavs((prev) => {
-      const next = new Set(prev)
-      if (!next.delete(id)) next.add(id)
-      return next
-    })
+  const toggleFav = (id: string) => {
+    store.toggleFavorite(id)
+    setFavs(new Set(store.favorites()))
+  }
 
   const today = pick(todayRecipeIds).filter((r) => matches(r, filter))
   const now = pick(nowRecipeIds).filter((r) => matches(r, filter))

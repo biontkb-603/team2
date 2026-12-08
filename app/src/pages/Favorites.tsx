@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import { BowlIcon, HeartIcon } from '../components/Icons'
 import RecipeBadge from '../components/RecipeBadge'
 import TopBar from '../components/TopBar'
-import { favoriteRecipeIds, recipes } from '../data/mock'
+import { recipes } from '../data/mock'
+import { store } from '../lib/storage'
 
 // 화면 20: 찜한 레시피. 하트를 누르면 이 목록에서 빠지고 개수도 줄어든다(화면 안에서만. 저장은 F-12).
 export default function Favorites() {
-  const [ids, setIds] = useState(favoriteRecipeIds)
+  const [ids, setIds] = useState(() => store.favorites())
   const list = ids.map((id) => recipes.find((r) => r.id === id)).filter((r) => r !== undefined)
 
   return (
@@ -37,7 +38,10 @@ export default function Favorites() {
               </Link>
               <button
                 type="button"
-                onClick={() => setIds((prev) => prev.filter((x) => x !== r.id))}
+                onClick={() => {
+                  store.toggleFavorite(r.id)
+                  setIds(store.favorites())
+                }}
                 aria-label={`${r.name} 찜 해제`}
                 className="absolute right-3 top-[13px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-primary shadow-sm"
               >
