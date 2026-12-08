@@ -210,3 +210,19 @@ export const tasteOptions = {
 
 /** 연결 가능한 냉장고(시안 21). 이번 범위에서는 안내만 한다. */
 export const connectableFridges = ['우리집 냉장고', '주방 냉장고']
+
+/**
+ * 냉장고 연동 체험(P-06)에서 연결하면 "냉장고에서 넣은 것"으로 가져오는 샘플 식재료. 시안에 없음.
+ * days는 가져오는 날부터 유통기한까지의 날수. 기존 시드와 이름이 겹치지 않게 골랐다.
+ */
+export const fridgeSamples: Record<string, { name: string; amount: number; unit: string; place: '냉장' | '냉동' | '실온'; days: number }[]> = {
+  '우리집 냉장고': [
+    { name: '요거트', amount: 4, unit: '개', place: '냉장', days: 7 },
+    { name: '사과', amount: 3, unit: '개', place: '냉장', days: 14 },
+    { name: '아이스크림', amount: 1, unit: '팩', place: '냉동', days: 90 },
+  ],
+  '주방 냉장고': [
+    { name: '버터', amount: 1, unit: '개', place: '냉장', days: 30 },
+    { name: '블루베리', amount: 1, unit: '팩', place: '냉동', days: 60 },
+  ],
+}

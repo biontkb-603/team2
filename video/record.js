@@ -44,13 +44,13 @@ function serve() {
 
 /* ---------- 녹화용 오버레이 (폰 틀, 커서, 탭 물결, 단계 자막) ---------- */
 const SAMPLE_PHOTO = path.join(__dirname, '..', 'app', 'public', 'sample', 'ingredients-photo.svg');
-const STEPS = ['로그인', '홈', '냉장고 현황', '식재료 목록', '식재료 추가', '요리 추천', '레시피 상세', '장보기', '마이페이지'];
+const STEPS = ['로그인', '냉장고 연동', '홈', '냉장고 현황', '식재료 목록', '식재료 추가', '요리 추천', '레시피 상세', '장보기', '마이페이지'];
 const OVERLAY = `(() => {
   const STEPS = ${JSON.stringify(STEPS)};
   const css = \`
     html,body{height:100%;overflow:hidden}
     body{display:flex;align-items:center;justify-content:center;background:#E3EFEE!important}
-    #root{width:auto}
+    #root{width:auto;height:100%;display:flex;align-items:center}
     #root>div{height:min(900px,94vh)!important;width:430px!important;border-radius:36px;overflow:hidden;border:7px solid #fff;box-shadow:0 26px 70px rgba(20,70,70,.25)}
     #demo-cursor{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(15,80,80,.32);border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;z-index:99999;transition:transform .12s}
     #demo-cursor.down{transform:scale(.75)}
@@ -169,32 +169,40 @@ async function scenario(page, logo) {
   await tap(btn('로그인'), { pause: 900 });
 
   // 2. 홈
-  await caption(1, '홈', '처음 들어오면 냉장고 연동 안내가\n떠요. 지금은 닫고 둘러볼게요.');
+  await caption(1, '냉장고 연동', '처음 들어오면 홈에 연동 안내가\n떠요. 바로 연동해 볼게요.');
   await wait(1200);
-  await tap(btn('그만 보기'), { pause: 600 });
-  await caption(1, '한눈에 보는\n내 냉장고', '냉장고 현황, 유통기한이 임박한\n재료 3개, 오늘의 추천 요리를\n홈에서 바로 확인해요.');
+  await tap(btn('연동하러 가기'), { pause: 400 });
+
+  // 2. 냉장고 연동(체험) — 홈 팝업에서 바로 들어간다
+  await caption(1, '냉장고 연동', '같은 Wi-Fi에 있는 냉장고를\n찾아 연결해요.\n(체험용 샘플 냉장고)');
+  await wait(1200);
+  await tap('button[aria-label="우리집 냉장고 연결"]', { pause: 1500 });
+  await caption(1, '자동으로 들어와요', '연결하면 냉장고에 넣어 둔\n식재료가 앱 목록에 자동으로\n반영돼요.');
+  await wait(1600);
+  await tap(btn('완료'), { pause: 700 });
+  await caption(2, '한눈에 보는\n내 냉장고', '냉장고 현황(연동으로 15가지),\n유통기한이 임박한 재료 3개,\n오늘의 추천 요리를 한눈에 봐요.');
   await wait(1800);
   await scroll('end', 1800);
   await scroll(0, 900);
 
   // 3. 냉장고 현황
   await tap('a[href$="/fridge/status"]', { pause: 600 });
-  await caption(2, '냉장고 현황', '냉장·냉동·실온별로 몇 개가\n있는지, 임박한 재료가 몇 개인지\n막대로 보여 줘요.');
+  await caption(3, '냉장고 현황', '냉장·냉동·실온별로 몇 개가\n있는지, 임박한 재료가 몇 개인지\n막대로 보여 줘요.');
   await wait(2600);
 
   // 4. 식재료 목록
   await tap(btn('식재료 목록 보기'), { pause: 600 });
-  await caption(3, '식재료 목록', '유통기한이 3일 이내면 빨간\n배지로 알려 줘요. 보관 위치별로\n골라 볼 수도 있어요.');
+  await caption(4, '식재료 목록', '유통기한이 3일 이내면 빨간\n배지로 알려 줘요. 보관 위치별로\n골라 볼 수도 있어요.');
   await wait(1200);
-  await tap(btn('냉동 3'), { pause: 1100 });
+  await tap(btn('냉동 4'), { pause: 1100 });
   await tap(btn('실온 2'), { pause: 1100 });
-  await tap(btn('전체 12'), { pause: 900 });
+  await tap(btn('전체 15'), { pause: 900 });
   await scroll('end', 1400);
   await scroll(0, 700);
 
   // 5. 식재료 추가 → 저장되어 목록·홈에 반영
   await tap(page.locator('button').filter({ hasText: '식재료 추가' }).last(), { pause: 600 });
-  await caption(4, '식재료 추가', '이름, 보관 위치, 수량, 단위,\n유통기한을 넣어 등록해요.');
+  await caption(5, '식재료 추가', '이름, 보관 위치, 수량, 단위,\n유통기한을 넣어 등록해요.');
   await type('input[autocomplete=off]', '연두부');
   await tap(btn('냉장'), { pause: 400 });
   await tap('button[aria-label="수량 늘리기"]', { pause: 600 });
@@ -206,13 +214,13 @@ async function scenario(page, logo) {
   ev('key'); await page.fill('input[type=date]', expiry);
   await wait(800);
   await tap(btn('추가하기'), { pause: 800 });
-  await caption(4, '바로 저장돼요', '새 재료가 목록 맨 앞에 붙고\n개수와 D-day가 바로 바뀌어요.\n새로고침해도 그대로 남아요.');
+  await caption(5, '바로 저장돼요', '새 재료가 목록 맨 앞에 붙고\n개수와 D-day가 바로 바뀌어요.\n새로고침해도 그대로 남아요.');
   await wait(1800);
 
   // 사진으로 등록(체험): 앨범에서 샘플 사진을 고르면 찾은 재료를 확인하고 한 번에 추가
   await tap(page.locator('button').filter({ hasText: '식재료 추가' }).last(), { pause: 500 });
   await tap(btn('사진으로 등록'), { pause: 500 });
-  await caption(4, '사진으로 등록', '사진을 찍거나 앨범에서 고르면\n찾은 재료를 골라 한 번에\n추가해요. (인식은 체험용 샘플)');
+  await caption(5, '사진으로 등록', '사진을 찍거나 앨범에서 고르면\n찾은 재료를 골라 한 번에\n추가해요. (인식은 체험용 샘플)');
   await wait(600);
   const chooser = page.waitForEvent('filechooser');
   await tap(btn('앨범에서 선택하기'), { pause: 100 });
@@ -222,11 +230,11 @@ async function scenario(page, logo) {
   await tap(btn('3개 추가하기'), { pause: 900 });
   await wait(900);
   await tap(tabBar('홈'), { pause: 700 });
-  await caption(4, '홈에도 반영', '총 16가지, 임박 재료 5개로\n홈 화면도 함께 바뀌었어요.');
+  await caption(5, '홈에도 반영', '총 19가지, 임박 재료 5개로\n홈 화면도 함께 바뀌었어요.');
   await wait(2400);
 
   // 6. 요리 추천
-  await caption(5, '요리 추천', '가진 재료로 만들 수 있는 요리,\n임박한 재료를 쓰는 요리를\n골라 볼 수 있어요.');
+  await caption(6, '요리 추천', '가진 재료로 만들 수 있는 요리,\n임박한 재료를 쓰는 요리를\n골라 볼 수 있어요.');
   await tap(tabBar('추천'), { pause: 900 });
   await tap(btn('보유 재료로 가능'), { pause: 1300 });
   await tap(btn('유통기한 임박 재료'), { pause: 1300 });
@@ -235,7 +243,7 @@ async function scenario(page, logo) {
 
   // 7. 레시피 상세
   await tap('a[href$="/recommend/tuna-mayo"]', { pause: 900 });
-  await caption(6, '레시피 상세', '필요한 재료 중 가진 것과\n부족한 것을 보여 주고,\n단계별 조리법을 안내해요.');
+  await caption(7, '레시피 상세', '필요한 재료 중 가진 것과\n부족한 것을 보여 주고,\n단계별 조리법을 안내해요.');
   await wait(1200);
   await scroll(520, 1600);
   await scroll('end', 2000);
@@ -243,17 +251,17 @@ async function scenario(page, logo) {
   await back();
 
   // 8. 장보기
-  await caption(7, '장보기', '부족한 재료를 검색하고\n쇼핑몰을 고르면 그 쇼핑몰의\n검색 결과로 바로 이동해요.');
+  await caption(8, '장보기', '부족한 재료를 검색하고\n쇼핑몰을 고르면 그 쇼핑몰의\n검색 결과로 바로 이동해요.');
   await tap(tabBar('장보기'), { pause: 700 });
   await type('input[aria-label="재료 이름 검색"]', '김가루', { pause: 1600 });
-  await caption(7, '곧 지원 예정', '장바구니·가격 비교처럼 다음\n단계 기능은 버튼을 누르면\n안내가 떠요.');
+  await caption(8, '곧 지원 예정', '장바구니·가격 비교처럼 다음\n단계 기능은 버튼을 누르면\n안내가 떠요.');
   await tap('button[aria-label="장바구니"]', { pause: 2400 });
 
   // 9. 마이페이지
-  await caption(8, '마이페이지', '찜한 레시피, 알림 설정,\n공지사항을 관리해요.');
+  await caption(9, '마이페이지', '찜한 레시피, 알림 설정,\n공지사항을 관리해요.');
   await tap(tabBar('마이페이지'), { pause: 900 });
   await tap(btn('찜한 레시피'), { pause: 600 });
-  await caption(8, '찜도 저장돼요', '추천 탭에서 찜한 요리가\n여기에 모여요. 알림 설정도\n바꾸면 그대로 남아요.');
+  await caption(9, '찜도 저장돼요', '추천 탭에서 찜한 요리가\n여기에 모여요. 알림 설정도\n바꾸면 그대로 남아요.');
   await wait(1600);
   await back();
   await tap(btn('알림 설정'), { pause: 900 });

@@ -5,6 +5,7 @@ import ComponentShowcase from './pages/ComponentShowcase'
 import AddIngredient from './pages/AddIngredient'
 import AddPhoto from './pages/AddPhoto'
 import Favorites from './pages/Favorites'
+import FridgeConnect from './pages/FridgeConnect'
 import FridgeList from './pages/FridgeList'
 import FridgeStatus from './pages/FridgeStatus'
 import Home from './pages/Home'
@@ -31,6 +32,7 @@ const PAGES: Record<string, ReactElement> = {
   '/mypage/favorites': <Favorites />,
   '/mypage/notifications': <Notifications />,
   '/mypage/notices': <Notices />,
+  '/mypage/fridge': <FridgeConnect />,
   '/recommend/:id': <RecipeDetail />,
   '/fridge': <FridgeList />,
   '/fridge/status': <FridgeStatus />,

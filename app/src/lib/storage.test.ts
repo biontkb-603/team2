@@ -69,15 +69,43 @@ describe('알림 스위치', () => {
   })
 })
 
+describe('냉장고 연동(체험)', () => {
+  test('처음 연결하면 그 냉장고의 샘플 식재료를 맨 앞에 순서대로 추가한다', () => {
+    expect(store.connectedFridges()).toEqual([])
+    const added = store.connectFridge('우리집 냉장고')
+    expect(added.map((i) => [i.name, i.daysLeft])).toEqual([['요거트', 7], ['사과', 14], ['아이스크림', 90]])
+    expect(store.ingredients().slice(0, 3).map((i) => i.name)).toEqual(['요거트', '사과', '아이스크림'])
+    expect(store.ingredients()).toHaveLength(15)
+    expect(store.connectedFridges()).toEqual(['우리집 냉장고'])
+  })
+  test('해제해도 가져온 식재료는 남고, 다시 연결해도 또 가져오지 않는다', () => {
+    store.connectFridge('우리집 냉장고')
+    store.disconnectFridge('우리집 냉장고')
+    expect(store.connectedFridges()).toEqual([])
+    expect(store.ingredients()).toHaveLength(15)
+    expect(store.connectFridge('우리집 냉장고')).toEqual([])
+    expect(store.ingredients()).toHaveLength(15)
+    expect(store.connectedFridges()).toEqual(['우리집 냉장고'])
+  })
+  test('두 대를 연결하면 각각 가져온다', () => {
+    store.connectFridge('우리집 냉장고')
+    store.connectFridge('주방 냉장고')
+    expect(store.connectedFridges()).toEqual(['우리집 냉장고', '주방 냉장고'])
+    expect(store.ingredients()).toHaveLength(17)
+  })
+})
+
 describe('초기화', () => {
   test('모든 키를 지우고, 다음에 읽으면 시드로 돌아간다', () => {
     store.addIngredient({ name: '두부', amount: 1, unit: '개', place: '냉장', expiry: '2026-12-10' })
     store.toggleFavorite('tuna-mayo')
     store.saveNotificationSettings({ ...notificationDefaults, all: false })
+    store.connectFridge('주방 냉장고')
     store.reset()
     for (const k of Object.values(KEYS)) expect(kv.getItem(k)).toBeNull()
     expect(store.ingredients()).toHaveLength(12)
     expect(store.favorites()).toEqual(favoriteRecipeIds)
     expect(store.notificationSettings()).toEqual(notificationDefaults)
+    expect(store.connectedFridges()).toEqual([])
   })
 })

@@ -19,7 +19,7 @@ await r.goto(base + '/', { waitUntil: 'networkidle0' }); await r.keyboard.press(
 const c3 = await b.createBrowserContext(); const t = await c3.newPage(); await t.setViewport({ width: 408, height: 880 })
 await t.goto(base + '/', { waitUntil: 'networkidle0' })
 const h = await t.evaluateHandle(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '연동하러 가기')); await h.click(); await wait(200)
-ok(!(await t.$('[role=dialog]')) && new URL(t.url()).pathname === '/' && (await t.$eval('[role=status]', e => e.textContent)) === '곧 지원 예정이에요', '연동하러 가기 -> 팝업 닫고 곧 지원 예정 토스트')
+ok(!(await t.$('[role=dialog]')) && new URL(t.url()).pathname === '/mypage/fridge', '연동하러 가기 -> 냉장고 연동 화면(P-06)')
 // 홈 내용
 ok((await p.$$eval('section[aria-label="유통기한 임박"] li', l => l.map(e => e.textContent))).join('|') === '대대파1일 남음|두두부2일 남음|우우유3일 남음', 'expiring items')
 ok(await p.$eval('section[aria-label="유통기한 임박"] span.rounded-full', e => e.textContent) === '3', 'badge 3')
