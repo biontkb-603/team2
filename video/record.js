@@ -43,6 +43,7 @@ function serve() {
 }
 
 /* ---------- 녹화용 오버레이 (폰 틀, 커서, 탭 물결, 단계 자막) ---------- */
+const SAMPLE_PHOTO = path.join(__dirname, '..', 'app', 'public', 'sample', 'ingredients-photo.svg');
 const STEPS = ['로그인', '홈', '냉장고 현황', '식재료 목록', '식재료 추가', '요리 추천', '레시피 상세', '장보기', '마이페이지'];
 const OVERLAY = `(() => {
   const STEPS = ${JSON.stringify(STEPS)};
@@ -193,25 +194,35 @@ async function scenario(page, logo) {
 
   // 5. 식재료 추가 → 저장되어 목록·홈에 반영
   await tap(page.locator('button').filter({ hasText: '식재료 추가' }).last(), { pause: 600 });
-  await caption(4, '사진으로 등록', '카메라나 앨범 사진으로 등록하는\n화면도 시안대로 만들었어요.\n(AI 인식은 다음 단계)');
-  await tap(btn('사진으로 등록'), { pause: 2000 });
-  await tap(btn('직접 입력'), { pause: 600 });
   await caption(4, '식재료 추가', '이름, 보관 위치, 수량, 단위,\n유통기한을 넣어 등록해요.');
   await type('input[autocomplete=off]', '연두부');
   await tap(btn('냉장'), { pause: 400 });
-  await tap('button[aria-label="수량 늘리기"]', { pause: 700 });
-  await tap(btn('팩'), { pause: 700 });
+  await tap('button[aria-label="수량 늘리기"]', { pause: 600 });
+  await tap(btn('팩'), { pause: 600 });
   // 유통기한: 오늘부터 2일 뒤(앱은 실제 오늘 날짜로 남은 날수를 계산한다)
   const d = new Date(Date.now() + 2 * 86400000);
   const expiry = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   await tap('input[type=date]', { pause: 200 });
   ev('key'); await page.fill('input[type=date]', expiry);
-  await wait(900);
-  await tap(btn('추가하기'), { pause: 900 });
+  await wait(800);
+  await tap(btn('추가하기'), { pause: 800 });
   await caption(4, '바로 저장돼요', '새 재료가 목록 맨 앞에 붙고\n개수와 D-day가 바로 바뀌어요.\n새로고침해도 그대로 남아요.');
-  await wait(2200);
+  await wait(1800);
+
+  // 사진으로 등록(체험): 앨범에서 샘플 사진을 고르면 찾은 재료를 확인하고 한 번에 추가
+  await tap(page.locator('button').filter({ hasText: '식재료 추가' }).last(), { pause: 500 });
+  await tap(btn('사진으로 등록'), { pause: 500 });
+  await caption(4, '사진으로 등록', '사진을 찍거나 앨범에서 고르면\n찾은 재료를 골라 한 번에\n추가해요. (인식은 체험용 샘플)');
+  await wait(600);
+  const chooser = page.waitForEvent('filechooser');
+  await tap(btn('앨범에서 선택하기'), { pause: 100 });
+  await (await chooser).setFiles(SAMPLE_PHOTO);
+  await wait(2300);
+  await wait(1400);
+  await tap(btn('3개 추가하기'), { pause: 900 });
+  await wait(900);
   await tap(tabBar('홈'), { pause: 700 });
-  await caption(4, '홈에도 반영', '총 13가지, 임박 재료 4개로\n홈 화면도 함께 바뀌었어요.');
+  await caption(4, '홈에도 반영', '총 16가지, 임박 재료 5개로\n홈 화면도 함께 바뀌었어요.');
   await wait(2400);
 
   // 6. 요리 추천
