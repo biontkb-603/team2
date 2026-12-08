@@ -5,6 +5,7 @@ import { ChevronRightIcon, GearIcon, UserIcon } from '../components/Icons'
 import { useToast } from '../components/toastContext'
 import TopBar from '../components/TopBar'
 import { user } from '../data/mock'
+import { LANDING_URL } from '../lib/session'
 import { store } from '../lib/storage'
 
 const TASTE_CHIPS = ['나이대', '좋아하는 음식', '싫어하는 음식', '매운 정도']
@@ -93,6 +94,11 @@ export default function MyPage() {
         <button type="button" onClick={() => setReset(true)} className="mx-auto mt-4 block text-[13px] text-ink-nav underline underline-offset-2">
           샘플 데이터로 되돌리기
         </button>
+        {LANDING_URL && (
+          <a href={LANDING_URL} className="mx-auto mt-3 block w-fit text-[13px] text-ink-nav underline underline-offset-2">
+            서비스 소개 · 시연 영상 보기
+          </a>
+        )}
       </div>
 
       {reset && (
