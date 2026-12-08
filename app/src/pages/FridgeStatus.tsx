@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import TopBar from '../components/TopBar'
-import { ingredients } from '../data/mock'
+import { store } from '../lib/storage'
 import { EXPIRING_DAYS, isExpiringSoon } from '../lib/dday'
 import type { StoragePlace } from '../types'
 
@@ -15,6 +16,7 @@ const PLACES: { place: StoragePlace; dot: string }[] = [
 // 화면 8: 냉장고 현황. 홈의 "냉장고 현황" 카드에서 들어오고, 탭 바는 없다.
 export default function FridgeStatus() {
   const navigate = useNavigate()
+  const [ingredients] = useState(() => store.ingredients())
   const total = ingredients.length
   const soon = ingredients.filter((i) => isExpiringSoon(i.daysLeft)).length
 

@@ -29,5 +29,5 @@ await text('공지사항'); ok(path() === '/mypage/notices', '마이페이지 �
 await text('로그아웃'); await text('예'); ok(path() === '/login', '로그아웃 → 로그인')
 // 범위 밖 진입점이 모두 안내만 띄우는지
 await p.goto(base + '/mypage', { waitUntil: 'networkidle0' })
-for (const l of ['냉장고 연동 관리', '커뮤니티']) { await wait(2100); await text(l); ok((await p.$eval('[role=status]', e => e.textContent)) === '곧 지원 예정이에요' && path() === '/mypage', l + ' → 곧 지원 예정') }
+for (const l of ['커뮤니티']) { await wait(2100); await text(l); ok((await p.$eval('[role=status]', e => e.textContent)) === '곧 지원 예정이에요' && path() === '/mypage', l + ' → 곧 지원 예정') }
 console.log(fail ? fail + ' failures' : 'FLOW ALL PASS'); process.exitCode = fail ? 1 : 0; await b.close()

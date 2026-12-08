@@ -10,7 +10,7 @@ ok((await p.$$eval('nav a', as => as.filter(a => a.className.includes('text-prim
 const t = await p.evaluate(() => document.body.innerText)
 for (const x of ['김땡땡님', '오늘도 맛있는 하루 보내세요', '내 취향 알려주기', '나이대', '좋아하는 음식', '싫어하는 음식', '매운 정도', '찜한 레시피', '냉장고 연동 관리', '알림 설정', '공지사항', '커뮤니티', '로그아웃']) ok(t.includes(x), 'text ' + x)
 // 범위 밖 진입점은 토스트, 화면 이동 없음
-for (const label of ['냉장고 연동 관리', '커뮤니티', '내 취향 알려주기']) {
+for (const label of ['커뮤니티', '내 취향 알려주기']) {
   await wait(2100); const h = await p.evaluateHandle(l => [...document.querySelectorAll('main button')].find(b => b.textContent.includes(l)), label); await h.click(); await wait(150)
   ok(await toastIs(label) && path() === '/mypage', label + ' -> toast, stays')
 }
@@ -28,8 +28,17 @@ await clickText('로그아웃'); await p.mouse.click(200, 60); await wait(150); 
 await clickText('로그아웃'); await p.keyboard.press('Escape'); await wait(150); ok(!(await p.$('[role=dialog]')), 'Esc cancels')
 await clickText('로그아웃'); await clickText('예'); ok(path() === '/login', 'yes -> /login ' + path())
 await p.goBack(); await wait(200); ok(path() !== '/mypage', 'back after logout does not return to mypage (replace) ' + path())
-// 홈 팝업의 [연동하러 가기]도 안내만
+// 홈 팝업의 [연동하러 가기]는 냉장고 연동 체험 화면(21)으로
 const c = await b.createBrowserContext(); const q = await c.newPage(); await q.setViewport({ width: 408, height: 880 }); await q.goto(base + '/', { waitUntil: 'networkidle0' })
 const go = await q.evaluateHandle(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '연동하러 가기')); await go.click(); await wait(150)
-ok((await q.$eval('[role=status]', e => e.textContent)) === '곧 지원 예정이에요' && !(await q.$('[role=dialog]')) && new URL(q.url()).pathname === '/', 'home popup 연동하러 가기 -> toast')
+ok(!(await q.$('[role=dialog]')) && new URL(q.url()).pathname === '/mypage/fridge', 'home popup 연동하러 가기 -> 연동 화면')
+// F-04: 샘플 데이터로 되돌리기 — 추가한 식재료·찜이 처음 상태로 돌아간다.
+await p.goto(base + '/mypage', { waitUntil: 'networkidle0' })
+await p.evaluate(() => { localStorage.setItem('maengi:v1:favorites', '[]'); localStorage.setItem('maengi:v1:ingredients', JSON.stringify([{ id: 'x', name: '테스트', amount: 1, unit: '개', place: '냉장', expiry: '2099-01-01' }])) })
+const rs = await p.evaluateHandle(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '샘플 데이터로 되돌리기')); await rs.click(); await wait(150)
+ok((await p.evaluate(() => document.body.innerText)).includes('샘플 데이터로 되돌릴까요?'), 'reset dialog')
+const cf = await p.evaluateHandle(() => [...document.querySelectorAll('[role=dialog] button')].find(b => b.textContent.trim() === '되돌리기')); await cf.click(); await wait(150)
+ok((await p.$eval('[role=status]', e => e.textContent)) === '샘플 데이터로 되돌렸어요', 'reset toast')
+await p.goto(base + '/fridge', { waitUntil: 'networkidle0' }); ok((await p.evaluate(() => document.body.innerText)).includes('전체 12'), 'ingredients back to 12')
+await p.goto(base + '/mypage/favorites', { waitUntil: 'networkidle0' }); ok((await p.evaluate(() => document.body.innerText)).includes('총 1개'), 'favorites back to sample')
 console.log(fail ? fail + ' failures' : 'ALL PASS'); process.exitCode = fail ? 1 : 0; await b.close()

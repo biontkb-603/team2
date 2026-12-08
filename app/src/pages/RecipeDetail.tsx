@@ -4,7 +4,8 @@ import BackButton from '../components/BackButton'
 import Button from '../components/Button'
 import { BowlIcon, CheckCircleIcon, HeartIcon, WarningIcon } from '../components/Icons'
 import { useToast } from '../components/toastContext'
-import { favoriteRecipeIds, recipes } from '../data/mock'
+import { recipes } from '../data/mock'
+import { store } from '../lib/storage'
 
 type Tab = 'recipe' | 'info'
 
@@ -17,7 +18,7 @@ export default function RecipeDetail() {
   const { id } = useParams()
   const toast = useToast()
   const recipe = recipes.find((r) => r.id === id)
-  const [fav, setFav] = useState(() => favoriteRecipeIds.includes(id ?? ''))
+  const [fav, setFav] = useState(() => store.isFavorite(id ?? ''))
   const [tab, setTab] = useState<Tab>('recipe')
 
   if (!recipe) return <Navigate to="/recommend" replace />
@@ -28,7 +29,7 @@ export default function RecipeDetail() {
         <BackButton fallback="/recommend" className="absolute left-[15px] top-[15px] h-[46px]! w-[46px]! rounded-full bg-white shadow-sm" />
         <button
           type="button"
-          onClick={() => setFav((v) => !v)}
+          onClick={() => setFav(store.toggleFavorite(id ?? ''))}
           aria-label={fav ? '찜 해제' : '찜하기'}
           aria-pressed={fav}
           className="absolute right-[15px] top-[15px] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white shadow-sm"

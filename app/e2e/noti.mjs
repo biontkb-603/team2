@@ -21,4 +21,7 @@ ok(s['전체 알림'] === 'on' && s['가격 변동'] === 'on' && s['유통기한
 const t = await p.evaluateHandle(() => [...document.querySelectorAll('button')].find(b => b.textContent.includes('알림 받을 시간'))); await t.click(); await wait(150)
 ok((await p.$eval('[role=status]', e => e.textContent)) === '곧 지원 예정이에요', 'time row toast')
 await p.click('button[aria-label="뒤로 가기"]'); await wait(200); ok(path() === '/mypage', 'back -> mypage')
+// F-14: 스위치 값은 저장되어 다시 들어와도 유지된다(위에서 가격 변동 on, 유통기한 임박 off).
+await p.goto(base + '/mypage/notifications', { waitUntil: 'networkidle0' }); s = await sw()
+ok(s['전체 알림'] === 'on' && s['가격 변동'] === 'on' && s['유통기한 임박'] === 'off', 'switches persist after reload ' + JSON.stringify(s))
 console.log(fail ? fail + ' failures' : 'ALL PASS'); process.exitCode = fail ? 1 : 0; await b.close()

@@ -1,4 +1,5 @@
 import { Outlet, useMatches } from 'react-router-dom'
+import { LANDING_URL } from '../lib/session'
 import TabBar from './TabBar'
 import ToastProvider from './Toast'
 
@@ -8,13 +9,24 @@ export default function Layout() {
   const showTab = useMatches().some((m) => (m.handle as { tab?: boolean } | undefined)?.tab)
 
   return (
-    <div className="relative mx-auto flex h-dvh w-full min-w-[360px] max-w-[430px] flex-col bg-white shadow-sm">
-      <ToastProvider>
-        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <Outlet />
-        </main>
-        {showTab && <TabBar />}
-      </ToastProvider>
-    </div>
+    <>
+      {/* 배포본·넓은 화면에서만: 프레임 바깥 왼쪽 위에 소개 페이지로 가는 링크 */}
+      {LANDING_URL && (
+        <a
+          href={LANDING_URL}
+          className="fixed left-6 top-5 z-50 hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14px] font-bold text-primary-dark shadow-sm hover:bg-primary-faint min-[900px]:flex"
+        >
+          ← 서비스 소개 · 시연 영상
+        </a>
+      )}
+      <div className="relative mx-auto flex h-dvh w-full min-w-[360px] max-w-[430px] flex-col bg-white shadow-sm">
+        <ToastProvider>
+          <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <Outlet />
+          </main>
+          {showTab && <TabBar />}
+        </ToastProvider>
+      </div>
+    </>
   )
 }

@@ -9,9 +9,14 @@ export type Ingredient = {
   /** 단, 모, L, 구, 개, 팩, g 등 시안에 나온 단위 그대로 */
   unit: string
   place: StoragePlace
-  /** 유통기한까지 남은 날수. mock에서만 쓰는 고정 값이다. 실제 데이터는 유통기한 날짜에서 계산한다(F-02). */
+  /** 유통기한까지 남은 날수. mock에서는 고정 값(시드), 저장소(lib/storage.ts)는 유통기한 날짜에서 오늘 기준으로 계산해 채운다(F-02). */
   daysLeft: number
+  /** 유통기한('YYYY-MM-DD'). 저장소에서 읽은 식재료에만 있다. */
+  expiry?: string
 }
+
+/** 저장소에 들어가는 식재료(F-01). 남은 날수 대신 유통기한 날짜를 저장한다. */
+export type StoredIngredient = Omit<Ingredient, 'daysLeft' | 'expiry'> & { expiry: string }
 
 export type RecipeIngredient = { name: string; amount: string }
 

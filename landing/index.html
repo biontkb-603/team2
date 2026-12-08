@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E3EFEE">
+<title>마냉이 — 냉장고 속 재료로, 오늘 뭐 먹지?</title>
+<meta name="description" content="냉장고 속 식재료와 유통기한을 관리하고, 가진 재료와 임박한 재료로 만들 요리를 추천받는 앱 마냉이(My Fridge)의 시연 페이지입니다.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>마냉이</span></a>
+  <nav>
+    <a href="#features">소개</a>
+    <a href="#video" data-open-video>시연 영상</a>
+    <a href="#team">프로젝트 정보</a>
+    <a class="cta-s" href="app/">직접 시연해보기</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">냉장고 관리 · 요리 추천 앱</p>
+      <h1>냉장고 속 재료로,<br><em>오늘 뭐 먹지?</em></h1>
+      <p class="lead">무엇이 있는지, 언제까지 먹어야 하는지 한눈에.<br>유통기한이 임박한 재료부터 쓰는 요리를 <b>추천</b>해 드려요.</p>
+      <div class="btns">
+        <a class="btn primary" href="app/">직접 시연해보기</a>
+        <button class="btn outline" type="button" data-open-video>▶ 시연 영상 보기</button>
+      </div>
+      <p class="acct">로그인 없이 바로 홈에서 시작해요. 로그인 화면은 아무 아이디·비밀번호로 들어갈 수 있어요.</p>
+    </div>
+    <div class="hero-img">
+      <div class="phone"><img src="media/app-home.png" alt="마냉이 앱 홈 화면" width="390" height="844"></div>
+    </div>
+  </section>
+
+  <section class="video" id="video">
+    <h2>2분 만에 둘러보기</h2>
+    <p class="sub">냉장고 연동부터 식재료 등록, 유통기한 확인, 요리 추천, 장보기까지 실제 화면으로 보여 드려요.</p>
+    <button class="vframe" type="button" data-open-video aria-label="시연 영상 크게 보기">
+      <video src="media/demo.mp4" poster="media/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <span class="play">🔊 소리와 함께 크게 보기</span>
+    </button>
+  </section>
+
+  <section class="features" id="features">
+    <h2>마냉이가 해 주는 일</h2>
+    <div class="grid">
+      <article><span class="ic">🧊</span><h3>냉장고 한눈에</h3><p>냉장·냉동·실온별 개수와 남은 날짜를 D-day 배지로 보여 줘요.</p></article>
+      <article><span class="ic warn">⏰</span><h3>유통기한 임박 알림</h3><p>3일 이내로 남은 재료는 빨갛게 표시하고 홈에서 먼저 알려 줘요.</p></article>
+      <article><span class="ic">📷</span><h3>쉬운 식재료 등록</h3><p>직접 입력하거나 사진으로 등록해요. 냉장고를 연동하면 자동으로 들어와요.</p></article>
+      <article><span class="ic">🍳</span><h3>요리 추천 · 장보기</h3><p>가진 재료와 임박한 재료로 만들 요리를 추천하고, 부족한 재료는 쇼핑몰로 바로 연결해요.</p></article>
+    </div>
+    <ol class="flow">
+      <li><b>식재료 등록</b><span>직접 입력 · 사진 · 냉장고 연동</span></li>
+      <li><b>임박 확인</b><span>D-3부터 빨간 배지</span></li>
+      <li><b>요리 추천</b><span>임박 재료부터 쓰는 요리</span></li>
+      <li><b>장보기</b><span>부족한 재료는 쇼핑몰로</span></li>
+    </ol>
+  </section>
+
+  <section class="try" id="try">
+    <img src="img/logo.png" alt="">
+    <div>
+      <h2>직접 눌러 보세요</h2>
+      <p>샘플 데이터로 채워진 시연용 앱이에요. 무엇을 눌러도 괜찮아요.</p>
+      <ul>
+        <li>식재료 추가·찜·알림 설정은 <b>이 브라우저에 저장</b>돼서 새로고침해도 남아요.</li>
+        <li><b>마이페이지 → 샘플 데이터로 되돌리기</b>로 처음 상태로 돌아가요.</li>
+        <li><b>사진으로 등록</b>과 <b>냉장고 연동</b>은 체험용이에요. 샘플 사진·샘플 냉장고로 흐름을 보여 드려요.</li>
+        <li>장바구니·가격 비교·커뮤니티처럼 다음 단계 기능은 누르면 "곧 지원 예정"이 떠요.</li>
+        <li>PC에서는 휴대폰 화면 크기로 보여요. 휴대폰으로 열면 더 자연스러워요.</li>
+      </ul>
+      <a class="btn primary" href="app/">직접 시연해보기</a>
+    </div>
+  </section>
+
+  <section class="credits" id="team">
+    <h2>프로젝트 정보</h2>
+    <dl>
+      <dt>과정</dt><dd>생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성과정</dd>
+      <dt>프로젝트</dt><dd>마냉이(My Fridge) — 냉장고 관리 · 요리 추천 웹앱</dd>
+      <dt>개발 참여</dt><dd><ul class="team"><li>이혜윤</li></ul></dd>
+    </dl>
+  </section>
+</main>
+
+<footer>마냉이 · 생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성과정 프로젝트 · 시연용 프로토타입</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-label="시연 영상">
+    <button class="mclose" type="button" aria-label="닫기">✕</button>
+    <video id="mvideo" src="media/demo.mp4" poster="media/demo-poster.jpg" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
+  const open = e => { e.preventDefault(); modal.hidden = false; mv.currentTime = 0; mv.play().catch(() => { }); };
+  const close = () => { mv.pause(); modal.hidden = true; };
+  document.querySelectorAll('[data-open-video]').forEach(el => el.addEventListener('click', open));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.mclose')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+</script>
+</body>
+</html>

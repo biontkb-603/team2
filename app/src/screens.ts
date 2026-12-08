@@ -1,6 +1,6 @@
 // 시안 화면 ↔ 라우트 표. 라우트·탭 표시·"<" 돌아갈 곳을 한 곳에서 정한다.
 // no: 시안 화면 번호(task.md의 화면 표와 같음). 같은 화면의 다른 상태(3, 5, 7)와
-//     마이페이지 위 팝업(25), "안내만" 화면(15, 16, 18, 19, 21, 24)은 별도 라우트를 만들지 않는다.
+//     마이페이지 위 팝업(25), "안내만" 화면(15, 16, 18, 19, 24)은 별도 라우트를 만들지 않는다.
 //     안내만 화면의 진입점(버튼·메뉴)을 누르면 "곧 지원 예정" 토스트가 뜬다.
 // tab: true면 하단 탭이 보이는 화면(시안 기준).
 // back: 값이 있으면 좌상단 "<"가 보이고, 이전 기록이 없을 때(주소로 바로 진입) 이 경로로 간다.
@@ -28,5 +28,6 @@ export const SCREENS: Screen[] = [
   { no: '17', path: '/mypage', title: '마이페이지', tab: true },
   { no: '20', path: '/mypage/favorites', title: '찜한 레시피', tab: true, back: '/mypage' },
   { no: '22', path: '/mypage/notifications', title: '알림 설정', tab: false, back: '/mypage' },
+  { no: '21', path: '/mypage/fridge', title: '냉장고 연동하기', tab: false, back: '/mypage' },
   { no: '23', path: '/mypage/notices', title: '공지사항', tab: false, back: '/mypage' },
 ]
