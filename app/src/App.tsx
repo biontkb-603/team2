@@ -55,7 +55,10 @@ const router = createBrowserRouter([
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
-])
+], {
+  // 배포 시 하위 경로(vite.config.ts의 base)에서도 주소가 맞게 한다. 기본은 '/'
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+})
 
 export default function App() {
   return <RouterProvider router={router} />

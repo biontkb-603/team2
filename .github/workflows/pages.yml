@@ -1,0 +1,52 @@
+# GitHub Pages 배포: 소개 페이지(landing/) + 앱 빌드(app/ → /app/)
+# 최초 1회: 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'landing/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: 앱 빌드 (하위 경로 /<저장소>/app/)
+        working-directory: app
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/app/
+        run: |
+          npm ci
+          npm run build
+      - name: 배포 폴더 구성
+        run: |
+          mkdir -p _site/app
+          cp -R landing/. _site/
+          cp -R app/dist/. _site/app/
+          # 앱 안의 주소(예: /app/fridge)로 바로 들어와도 열리도록 없는 주소는 앱으로 보낸다
+          cp app/dist/index.html _site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
