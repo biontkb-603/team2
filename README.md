@@ -104,8 +104,9 @@ python3 e2e/compare.py e2e/.out/ls.png 09 e2e/.out/side-09.png
 
 빌드 없는 정적 페이지입니다(`index.html`, `landing.css`). `landing/index.html`을 브라우저로 열어 확인할 수 있습니다(앱으로 가는 `app/` 링크는 배포본에서만 동작).
 
-- `media/demo.mp4`: 시연 영상(아래 "시연 영상 만들기"의 결과를 복사한 것), `media/demo-poster.jpg`: 영상 첫 화면, `media/app-home.png`: 첫 화면의 앱 캡처
-- `img/`: 로고·파비콘
+- 구성: 열린 냉장고 문 모양의 첫 화면(앱 화면 3장) → 유통기한 D-day 띠 → 기능 3단계(넣고·확인하고·해 먹기) → 시연 영상(어두운 띠) → 냉장고 메모 모양의 체험 안내와 휴대폰용 QR → 프로젝트 정보(맨 아래)
+- `media/demo.mp4`: 시연 영상(아래 "시연 영상 만들기"의 결과를 복사한 것), `media/demo-poster.jpg`: 영상 첫 화면, `media/app-*.png`: 앱 화면 캡처(390×844, 2배)
+- `img/`: 로고·파비콘, `qr-app.svg`(앱 주소 QR)
 
 ## 시연 영상 만들기 (`video/`)
 

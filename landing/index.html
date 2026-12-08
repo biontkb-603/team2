@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#E3EFEE">
+<meta name="theme-color" content="#0B5B56">
 <title>마냉이 — 냉장고 속 재료로, 오늘 뭐 먹지?</title>
 <meta name="description" content="냉장고 속 식재료와 유통기한을 관리하고, 가진 재료와 임박한 재료로 만들 요리를 추천받는 앱 마냉이(My Fridge)의 시연 페이지입니다.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
@@ -11,85 +11,135 @@
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>마냉이</span></a>
+<header class="top" id="top-nav">
+  <a class="logo" href="#hero"><img src="img/logo.png" alt=""><span>마냉이</span><small>MY FRIDGE</small></a>
   <nav>
-    <a href="#features">소개</a>
-    <a href="#video" data-open-video>시연 영상</a>
-    <a href="#team">프로젝트 정보</a>
-    <a class="cta-s" href="app/">직접 시연해보기</a>
+    <a href="#how">기능</a>
+    <a href="#film">시연 영상</a>
+    <a href="#memo">체험 안내</a>
+    <a class="go" href="app/">앱 열기 <span aria-hidden="true">→</span></a>
   </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-t">
-      <p class="eyebrow">냉장고 관리 · 요리 추천 앱</p>
-      <h1>냉장고 속 재료로,<br><em>오늘 뭐 먹지?</em></h1>
-      <p class="lead">무엇이 있는지, 언제까지 먹어야 하는지 한눈에.<br>유통기한이 임박한 재료부터 쓰는 요리를 <b>추천</b>해 드려요.</p>
-      <div class="btns">
-        <a class="btn primary" href="app/">직접 시연해보기</a>
-        <button class="btn outline" type="button" data-open-video>▶ 시연 영상 보기</button>
+<main>
+  <!-- 첫 화면: 열린 냉장고 문 -->
+  <section class="door" id="hero">
+    <div class="door-in">
+      <p class="tag"><span class="dot"></span>냉장고 관리 · 요리 추천 웹앱</p>
+      <h1>냉장고 속 재료로,<br>오늘 뭐 먹지?</h1>
+      <p class="lead">무엇이 있는지, 언제까지 먹어야 하는지 한눈에 보고<br>유통기한이 임박한 재료부터 쓰는 요리를 추천받아요.</p>
+      <div class="cta">
+        <a class="b solid" href="app/">직접 시연해보기</a>
+        <button class="b ghost" type="button" data-open-video><span class="tri" aria-hidden="true"></span>시연 영상 보기</button>
       </div>
-      <p class="acct">로그인 없이 바로 홈에서 시작해요. 로그인 화면은 아무 아이디·비밀번호로 들어갈 수 있어요.</p>
     </div>
-    <div class="hero-img">
-      <div class="phone"><img src="media/app-home.png" alt="마냉이 앱 홈 화면" width="390" height="844"></div>
+    <div class="shelf" aria-hidden="true">
+      <img class="ph l" src="media/app-list.png" alt="" width="390" height="844">
+      <img class="ph c" src="media/app-home.png" alt="" width="390" height="844">
+      <img class="ph r" src="media/app-recommend.png" alt="" width="390" height="844">
     </div>
   </section>
 
-  <section class="video" id="video">
-    <h2>2분 만에 둘러보기</h2>
-    <p class="sub">냉장고 연동부터 식재료 등록, 유통기한 확인, 요리 추천, 장보기까지 실제 화면으로 보여 드려요.</p>
-    <button class="vframe" type="button" data-open-video aria-label="시연 영상 크게 보기">
-      <video src="media/demo.mp4" poster="media/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <span class="play">🔊 소리와 함께 크게 보기</span>
-    </button>
-  </section>
-
-  <section class="features" id="features">
-    <h2>마냉이가 해 주는 일</h2>
-    <div class="grid">
-      <article><span class="ic">🧊</span><h3>냉장고 한눈에</h3><p>냉장·냉동·실온별 개수와 남은 날짜를 D-day 배지로 보여 줘요.</p></article>
-      <article><span class="ic warn">⏰</span><h3>유통기한 임박 알림</h3><p>3일 이내로 남은 재료는 빨갛게 표시하고 홈에서 먼저 알려 줘요.</p></article>
-      <article><span class="ic">📷</span><h3>쉬운 식재료 등록</h3><p>직접 입력하거나 사진으로 등록해요. 냉장고를 연동하면 자동으로 들어와요.</p></article>
-      <article><span class="ic">🍳</span><h3>요리 추천 · 장보기</h3><p>가진 재료와 임박한 재료로 만들 요리를 추천하고, 부족한 재료는 쇼핑몰로 바로 연결해요.</p></article>
+  <!-- D-day 띠 -->
+  <div class="strip" aria-label="유통기한 D-day 예시">
+    <div class="track">
+      <span class="chip hot">대파 <b>D-1</b></span><span class="chip hot">두부 <b>D-2</b></span><span class="chip hot">우유 <b>D-3</b></span>
+      <span class="chip">애호박 <b>D-6</b></span><span class="chip">계란 <b>D-9</b></span><span class="chip">당근 <b>D-12</b></span>
+      <span class="chip">감자 <b>D-14</b></span><span class="chip">양파 <b>D-20</b></span><span class="chip">김치 <b>D-30</b></span>
+      <span class="chip">새우 <b>D-45</b></span><span class="chip">닭가슴살 <b>D-60</b></span><span class="chip">만두 <b>D-90</b></span>
+      <span class="chip hot" aria-hidden="true">대파 <b>D-1</b></span><span class="chip hot" aria-hidden="true">두부 <b>D-2</b></span><span class="chip hot" aria-hidden="true">우유 <b>D-3</b></span>
+      <span class="chip" aria-hidden="true">애호박 <b>D-6</b></span><span class="chip" aria-hidden="true">계란 <b>D-9</b></span><span class="chip" aria-hidden="true">당근 <b>D-12</b></span>
+      <span class="chip" aria-hidden="true">감자 <b>D-14</b></span><span class="chip" aria-hidden="true">양파 <b>D-20</b></span><span class="chip" aria-hidden="true">김치 <b>D-30</b></span>
+      <span class="chip" aria-hidden="true">새우 <b>D-45</b></span><span class="chip" aria-hidden="true">닭가슴살 <b>D-60</b></span><span class="chip" aria-hidden="true">만두 <b>D-90</b></span>
     </div>
-    <ol class="flow">
-      <li><b>식재료 등록</b><span>직접 입력 · 사진 · 냉장고 연동</span></li>
-      <li><b>임박 확인</b><span>D-3부터 빨간 배지</span></li>
-      <li><b>요리 추천</b><span>임박 재료부터 쓰는 요리</span></li>
-      <li><b>장보기</b><span>부족한 재료는 쇼핑몰로</span></li>
-    </ol>
+  </div>
+
+  <!-- 기능: 번호 붙은 칸 -->
+  <section class="how" id="how">
+    <header class="head">
+      <p class="kicker">HOW IT WORKS</p>
+      <h2>넣고, 확인하고, 해 먹기</h2>
+    </header>
+
+    <article class="row">
+      <div class="txt">
+        <span class="no">01</span>
+        <h3>넣는 방법은 세 가지</h3>
+        <p>이름·수량·유통기한을 직접 넣거나, 사진을 찍어 등록하거나, 스마트 냉장고를 연동해 자동으로 채워요.</p>
+        <ul class="pills"><li>직접 입력</li><li>사진으로 등록</li><li>냉장고 연동</li></ul>
+      </div>
+      <figure class="pic"><img src="media/app-photo.png" alt="사진으로 등록 결과 화면: 양배추, 토마토, 양송이버섯을 찾았어요" width="390" height="844" loading="lazy"></figure>
+    </article>
+
+    <article class="row flip">
+      <div class="txt">
+        <span class="no">02</span>
+        <h3>임박한 것부터 눈에 띄게</h3>
+        <p>냉장·냉동·실온별 개수와 남은 날짜를 D-day로 보여 줘요. 3일 이내로 남은 재료는 빨간 배지로 홈에서 먼저 알려요.</p>
+        <ul class="legend"><li><i class="hot"></i>D-3 이내 임박</li><li><i></i>여유 있음</li><li><i class="past"></i>기한 지남</li></ul>
+      </div>
+      <figure class="pic"><img src="media/app-status.png" alt="냉장고 현황 화면: 보관 위치별 개수와 임박 개수" width="390" height="844" loading="lazy"></figure>
+    </article>
+
+    <article class="row">
+      <div class="txt">
+        <span class="no">03</span>
+        <h3>있는 재료로 오늘의 요리</h3>
+        <p>가진 재료로 만들 수 있는 요리, 임박한 재료를 쓰는 요리를 골라 보고 단계별 조리법을 따라 해요. 부족한 재료는 쇼핑몰 검색으로 바로 이어져요.</p>
+        <ul class="pills"><li>보유 재료로 가능</li><li>임박 재료 사용</li><li>장보기 바로가기</li></ul>
+      </div>
+      <figure class="pic"><img src="media/app-recommend.png" alt="요리 추천 화면" width="390" height="844" loading="lazy"></figure>
+    </article>
   </section>
 
-  <section class="try" id="try">
-    <img src="img/logo.png" alt="">
-    <div>
-      <h2>직접 눌러 보세요</h2>
-      <p>샘플 데이터로 채워진 시연용 앱이에요. 무엇을 눌러도 괜찮아요.</p>
-      <ul>
-        <li>식재료 추가·찜·알림 설정은 <b>이 브라우저에 저장</b>돼서 새로고침해도 남아요.</li>
-        <li><b>마이페이지 → 샘플 데이터로 되돌리기</b>로 처음 상태로 돌아가요.</li>
-        <li><b>사진으로 등록</b>과 <b>냉장고 연동</b>은 체험용이에요. 샘플 사진·샘플 냉장고로 흐름을 보여 드려요.</li>
-        <li>장바구니·가격 비교·커뮤니티처럼 다음 단계 기능은 누르면 "곧 지원 예정"이 떠요.</li>
-        <li>PC에서는 휴대폰 화면 크기로 보여요. 휴대폰으로 열면 더 자연스러워요.</li>
+  <!-- 시연 영상: 어두운 띠 -->
+  <section class="film" id="film">
+    <div class="film-in">
+      <div class="film-t">
+        <p class="kicker">DEMO FILM · 2:14</p>
+        <h2>로그인부터 장보기까지,<br>실제 화면 그대로</h2>
+        <ol class="chapters">
+          <li>냉장고 연동</li><li>냉장고 현황 · 목록</li><li>식재료 추가 · 사진 등록</li><li>요리 추천 · 레시피</li><li>장보기 · 마이페이지</li>
+        </ol>
+        <button class="b solid" type="button" data-open-video>소리 켜고 크게 보기</button>
+      </div>
+      <button class="screen" type="button" data-open-video aria-label="시연 영상 크게 보기">
+        <video src="media/demo.mp4" poster="media/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <span class="big-play" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 체험 안내: 냉장고에 붙인 메모 -->
+  <section class="memo-wrap" id="memo">
+    <div class="memo">
+      <span class="magnet" aria-hidden="true"></span>
+      <h2>직접 눌러 보기 전에</h2>
+      <ul class="check">
+        <li>샘플 데이터로 채운 <b>시연용 앱</b>이라 무엇을 눌러도 괜찮아요.</li>
+        <li>식재료 추가·찜·알림 설정은 <b>이 브라우저에 저장</b>돼요.</li>
+        <li><b>마이페이지 → 샘플 데이터로 되돌리기</b>로 처음 상태가 돼요.</li>
+        <li><b>사진으로 등록</b>과 <b>냉장고 연동</b>은 체험용이에요. 결과는 정해 둔 샘플이에요.</li>
+        <li>장바구니·가격 비교·커뮤니티는 다음 단계라 "곧 지원 예정"이 떠요.</li>
       </ul>
-      <a class="btn primary" href="app/">직접 시연해보기</a>
     </div>
-  </section>
-
-  <section class="credits" id="team">
-    <h2>프로젝트 정보</h2>
-    <dl>
-      <dt>과정</dt><dd>생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성과정</dd>
-      <dt>프로젝트</dt><dd>마냉이(My Fridge) — 냉장고 관리 · 요리 추천 웹앱</dd>
-      <dt>개발 참여</dt><dd><ul class="team"><li>이혜윤</li></ul></dd>
-    </dl>
+    <div class="open">
+      <div class="qr"><img src="img/qr-app.svg" alt="앱 주소 QR 코드" width="148" height="148"></div>
+      <p class="qr-t"><b>휴대폰으로 열기</b>카메라로 QR을 비추면 앱이 열려요.<br>PC에서는 휴대폰 화면 크기로 보여요.</p>
+      <a class="b solid wide" href="app/">PC에서 바로 열기</a>
+    </div>
   </section>
 </main>
 
-<footer>마냉이 · 생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성과정 프로젝트 · 시연용 프로토타입</footer>
+<footer class="foot" id="team">
+  <div class="foot-in">
+    <div class="foot-brand"><img src="img/logo.png" alt=""><div><b>마냉이</b><span>냉장고 관리 · 요리 추천 웹앱 · 시연용 프로토타입</span></div></div>
+    <dl>
+      <div><dt>과정</dt><dd>생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성과정</dd></div>
+      <div><dt>개발 참여</dt><dd>이혜윤</dd></div>
+    </dl>
+  </div>
+</footer>
 
 <div class="modal" id="modal" hidden>
   <div class="mbox" role="dialog" aria-label="시연 영상">
@@ -99,12 +149,17 @@
 </div>
 
 <script>
+  // 영상 크게 보기
   const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
   const open = e => { e.preventDefault(); modal.hidden = false; mv.currentTime = 0; mv.play().catch(() => { }); };
   const close = () => { mv.pause(); modal.hidden = true; };
   document.querySelectorAll('[data-open-video]').forEach(el => el.addEventListener('click', open));
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.mclose')) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+  // 첫 화면을 지나면 상단 메뉴를 흰 바탕으로
+  const nav = document.getElementById('top-nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
 </body>
 </html>
