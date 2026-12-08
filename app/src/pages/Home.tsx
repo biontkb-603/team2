@@ -4,7 +4,8 @@ import food from '../assets/food.jpg'
 import Dialog from '../components/Dialog'
 import { BellIcon, ChevronRightIcon, FridgeIcon, WarningIcon } from '../components/Icons'
 import { useToast } from '../components/toastContext'
-import { ingredients, recipes, todayRecipeIds } from '../data/mock'
+import { recipes, todayRecipeIds } from '../data/mock'
+import { store } from '../lib/storage'
 import { isExpiringSoon, remainingLabel } from '../lib/dday'
 import { hasSeen, markSeen } from '../lib/session'
 
@@ -17,6 +18,7 @@ const POPUP_KEY = 'mynaengi.fridgeLinkPopup'
 export default function Home() {
   const toast = useToast()
   const [popup, setPopup] = useState(() => !hasSeen(POPUP_KEY))
+  const [ingredients] = useState(() => store.ingredients())
 
   const closePopup = () => {
     markSeen(POPUP_KEY)

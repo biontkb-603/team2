@@ -6,19 +6,20 @@ import { PlusIcon, SearchIcon } from '../components/Icons'
 import ListRow from '../components/ListRow'
 import { useToast } from '../components/toastContext'
 import TopBar from '../components/TopBar'
-import { ingredients } from '../data/mock'
+import { store } from '../lib/storage'
 import { ddayInfo } from '../lib/dday'
 import type { StoragePlace } from '../types'
 
 type Filter = '전체' | StoragePlace
 const FILTERS: Filter[] = ['전체', '냉장', '냉동', '실온']
 
-// 화면 9: 식재료 목록(냉장고 탭). 목록 순서는 시안 그대로다(정렬 기준은 오픈 이슈).
+// 화면 9: 식재료 목록(냉장고 탭). 저장된 식재료(F-07)를 저장 순서대로 보여 준다: 시드는 시안 순서, 새로 추가한 것은 맨 앞(정렬 기준은 오픈 이슈).
 // 이름 검색은 이번 범위 밖이라 아이콘만 두고 "곧 지원 예정"을 띄운다(개발계획: 필터는 보관 위치 탭만).
 export default function FridgeList() {
   const navigate = useNavigate()
   const toast = useToast()
   const [filter, setFilter] = useState<Filter>('전체')
+  const [ingredients] = useState(() => store.ingredients())
 
   const countOf = (f: Filter) => (f === '전체' ? ingredients.length : ingredients.filter((i) => i.place === f).length)
   const rows = filter === '전체' ? ingredients : ingredients.filter((i) => i.place === filter)
