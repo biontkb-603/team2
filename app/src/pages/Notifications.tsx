@@ -4,6 +4,7 @@ import Switch from '../components/Switch'
 import { useToast } from '../components/toastContext'
 import TopBar from '../components/TopBar'
 import { notificationDefaults } from '../data/mock'
+import { store } from '../lib/storage'
 
 type Key = keyof typeof notificationDefaults
 
@@ -35,8 +36,13 @@ const SECTIONS: { title: string; items: { key: Key; label: string; desc: string 
 // 오픈 이슈(기획서 F10-04): 시안이 잘려 보이지 않는 "알림 시간" 영역은 제목과 한 줄 행만 두고 누르면 "곧 지원 예정"을 띄운다(가정).
 export default function Notifications() {
   const toast = useToast()
-  const [values, setValues] = useState(notificationDefaults)
-  const set = (key: Key, next: boolean) => setValues((v) => ({ ...v, [key]: next }))
+  // 스위치는 바꿀 때마다 저장되어 다시 들어와도 유지된다(F-14, 기획서 F10-02).
+  const [values, setValues] = useState(() => store.notificationSettings())
+  const set = (key: Key, next: boolean) => {
+    const updated = { ...values, [key]: next }
+    store.saveNotificationSettings(updated)
+    setValues(updated)
+  }
   const allOff = !values.all
 
   return (
